@@ -33,6 +33,9 @@ public class ClayAppSettings
     /// Если ключ отсутствует или пуст — кнопка справки на тулбаре грида не отображается.
     /// </summary>
     public string? UriHelpClayGrid { get; set; }
+
+    /// <summary>База справки форм из ключа URI_wiki_help в web.config.</summary>
+    public string? UriWikiHelp { get; set; }
 }
 
 /// <summary>
@@ -82,6 +85,8 @@ public static class WebConfigExtensions
 
         if (string.IsNullOrEmpty(settings.UriHelpClayGrid))
             settings.UriHelpClayGrid = ReadAppSettingFromWebConfig("URI_help_clayGrid");
+
+        settings.UriWikiHelp = ReadAppSettingFromWebConfig("URI_wiki_help");
 
         return settings;
     }
