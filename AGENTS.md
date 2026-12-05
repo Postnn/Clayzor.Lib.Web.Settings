@@ -2,6 +2,7 @@
 
 Сборка `Clayzor.Lib.Web.Settings` содержит классы настроек и конфигурации Clayzor:
 - `ClayAppSettings` — биндинг конфигурации (`BindClaySettings()`): явное чтение ключей `AppName`, `ClayGrid:DefaultPageSize`, `Sql:CommandTimeout`, `ClayApp:LdapPath`; connection string через `ConfigurationManager`
+- `ClayDraftSettings` — глобальный переключатель `ClayDraft:Enabled` через `BindClayDraftSettings()`: читает `appSettings` web.config, по умолчанию `true`; не использует БД
 - Не зависит от DALC и БД — только конфигурационные биндинги
 - Зависимость `System.Configuration.ConfigurationManager` — для чтения `<connectionStrings>` и `<appSettings>` из `web.config`
 
