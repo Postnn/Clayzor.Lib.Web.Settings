@@ -58,6 +58,19 @@ public static class WebConfigExtensions
         return builder;
     }
 
+    /// <summary>Подключает URI из appSettings файла web.config как корневые ключи конфигурации.</summary>
+    public static IConfigurationBuilder AddWebConfigUriSettings(this IConfigurationBuilder builder, string path)
+    {
+        if (!File.Exists(path))
+            return builder;
+        var map = new ExeConfigurationFileMap { ExeConfigFilename = path };
+        var settings = System.Configuration.ConfigurationManager.OpenMappedExeConfiguration(
+            map, ConfigurationUserLevel.None).AppSettings.Settings;
+        return builder.AddInMemoryCollection(settings.AllKeys
+            .Where(key => key.StartsWith("URI_", StringComparison.OrdinalIgnoreCase))
+            .Select(key => new KeyValuePair<string, string?>(key, settings[key].Value)));
+    }
+
     /// <summary>
     /// Связывает секцию "ClayApp" в <see cref="ClayAppSettings"/>.
     /// Если ConnectionString не задана в секции, читается из web.config через

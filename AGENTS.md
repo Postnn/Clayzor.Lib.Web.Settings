@@ -17,4 +17,6 @@
 
 `URI_help_clayGrid` (URL справки ClayGrid) читается из `web.config` через `ConfigurationManager.OpenMappedExeConfiguration().AppSettings`. Имя ключа: `URI_help_clayGrid`. Свойство: `ClayAppSettings.UriHelpClayGrid`. Если ключ отсутствует или пуст — кнопка справки на тулбаре грида не отображается.
 
+`AddWebConfigUriSettings(path)` загружает все ключи `URI_*` из `appSettings` указанного `web.config` как корневые ключи `IConfiguration`; путь должен строиться от `ContentRootPath`, чтобы одинаково работать в корневом и вложенном IIS-приложении. Остальные appSettings этот загрузчик не публикует.
+
 Детали конфигурации — в корневом /AGENTS.md, раздел «## Configuration — connection string priority».
