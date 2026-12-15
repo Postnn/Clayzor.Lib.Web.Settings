@@ -73,9 +73,9 @@ public sealed class ClayCorporateCulture
     }
 
     /// <summary>Устанавливает корпоративную культуру для приложения и его новых потоков.</summary>
-    public static void Apply()
+    public static void Apply(string? directory = null)
     {
-        var configuration = Load(Path.Combine(AppContext.BaseDirectory, "Clayzor.Culture.config"));
+        var configuration = Load(Path.Combine(string.IsNullOrWhiteSpace(directory) ? AppContext.BaseDirectory : directory, "Clayzor.Culture.config"));
         Current = configuration;
         CultureInfo.DefaultThreadCurrentCulture = configuration.Culture;
         CultureInfo.DefaultThreadCurrentUICulture = configuration.Culture;
