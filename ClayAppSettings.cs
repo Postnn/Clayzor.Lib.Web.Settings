@@ -81,25 +81,27 @@ public static class WebConfigExtensions
     /// <returns>Заполненный объект <see cref="ClayAppSettings"/>.</returns>
     public static ClayAppSettings BindClaySettings(this IConfiguration configuration)
     {
+        string? Value(string key) => configuration[key] ?? ReadAppSettingFromWebConfig(key);
+        string? Connection(string name) => configuration.GetConnectionString(name) ?? ReadConnectionStringFromWebConfig(name);
         var settings = new ClayAppSettings();
 
-        settings.ApplicationName = ReadAppSettingFromWebConfig("AppName") ?? "Clayzor";
-        settings.DefaultPageSize = int.TryParse(ReadAppSettingFromWebConfig("ClayGrid:DefaultPageSize"), out var ps) ? ps : 50;
-        settings.CommandTimeout = int.TryParse(ReadAppSettingFromWebConfig("Sql:CommandTimeout"), out var ct) ? ct : 30;
-        settings.LdapPath = ReadAppSettingFromWebConfig("ClayApp:LdapPath");
+        settings.ApplicationName = Value("AppName") ?? "Clayzor";
+        settings.DefaultPageSize = int.TryParse(Value("ClayGrid:DefaultPageSize"), out var ps) ? ps : 50;
+        settings.CommandTimeout = int.TryParse(Value("Sql:CommandTimeout"), out var ct) ? ct : 30;
+        settings.LdapPath = Value("ClayApp:LdapPath");
 
         if (string.IsNullOrEmpty(settings.ConnectionString))
         {
             var csName = configuration["ClayGrid:Dynamic:ConnectionStringName"] ?? "DefaultConnection";
-            settings.ConnectionString = ReadConnectionStringFromWebConfig(csName) ?? string.Empty;
+            settings.ConnectionString = Connection(csName) ?? string.Empty;
         }
         if (string.IsNullOrEmpty(settings.DictionaryConnectionString))
-            settings.DictionaryConnectionString = ReadConnectionStringFromWebConfig("DictionaryConnection");
+            settings.DictionaryConnectionString = Connection("DictionaryConnection");
 
         if (string.IsNullOrEmpty(settings.UriHelpClayGrid))
-            settings.UriHelpClayGrid = ReadAppSettingFromWebConfig("URI_help_clayGrid");
+            settings.UriHelpClayGrid = Value("URI_help_clayGrid");
 
-        settings.UriWikiHelp = ReadAppSettingFromWebConfig("URI_wiki_help");
+        settings.UriWikiHelp = Value("URI_wiki_help");
 
         return settings;
     }
